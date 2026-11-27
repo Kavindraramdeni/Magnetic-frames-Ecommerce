@@ -53,6 +53,7 @@ export interface KriaCartItem {
   sizeLabel: string;
   dimensions: string;
   quantity: number;
+  eligibleForCombinedQty?: boolean;
   unitPrice: number;
   originalUnitPrice: number;
   totalPrice: number;
@@ -745,8 +746,9 @@ export default function KriaTechPortfolioPage({ onBackToStore }: Props) {
         sizeLabel: it.sizeLabel,
         dimensions: it.dimensions || '',
         quantity: it.quantity,
+        eligibleForCombinedQty: it.isEligible,
         unitPrice: it.effectiveUnitPrice,
-        originalUnitPrice: it.regularUnitPrice,
+        originalUnitPrice: it.originalUnitPrice,
         totalPrice: it.lineTotal
       }));
     });
@@ -758,12 +760,66 @@ export default function KriaTechPortfolioPage({ onBackToStore }: Props) {
     }, 4000);
   };
 
+  const handleAddStarterKitToCart = () => {
+    const starterItem: KriaCartItem = {
+      id: `starter-kit_${Date.now()}`,
+      productId: 'starter-kit',
+      productName: 'Demo Starter Kit (24 Pieces)',
+      productImage: '/images/starter_kit_complete_fridge_collection.jpg',
+      sizeLabel: '24 Pieces Box Set',
+      dimensions: '20 Acrylic Frames + 4 Free Keychains',
+      quantity: 1,
+      eligibleForCombinedQty: false,
+      unitPrice: 999,
+      originalUnitPrice: 999,
+      totalPrice: 999
+    };
+
+    setCart((prev) => {
+      const existingIdx = prev.findIndex((it) => it.productId === 'starter-kit');
+      let updatedItems: KriaCartItem[];
+      if (existingIdx >= 0) {
+        const updated = [...prev];
+        updated[existingIdx] = {
+          ...updated[existingIdx],
+          quantity: updated[existingIdx].quantity + 1
+        };
+        updatedItems = updated;
+      } else {
+        updatedItems = [...prev, starterItem];
+      }
+
+      const calculated = calculateCombinedCartPricing(updatedItems, pricingConfigs);
+      return calculated.items.map((it) => ({
+        id: it.id,
+        productId: it.productId,
+        productName: it.productName,
+        productImage: it.productImage || '',
+        sizeLabel: it.sizeLabel,
+        dimensions: it.dimensions || '',
+        quantity: it.quantity,
+        eligibleForCombinedQty: it.isEligible,
+        unitPrice: it.effectiveUnitPrice,
+        originalUnitPrice: it.originalUnitPrice,
+        totalPrice: it.lineTotal
+      }));
+    });
+
+    setCartToastMessage('Added Demo Starter Kit (₹999) to Cart!');
+    setIsCartDrawerOpen(true);
+    setTimeout(() => {
+      setCartToastMessage(null);
+    }, 4000);
+  };
+
   const handleUpdateCartItemQty = (id: string, delta: number) => {
     setCart((prev) => {
       const updated = prev.map((item) => {
         if (item.id === id) {
           let newQty: number;
-          if (delta < 0) {
+          if (item.productId === 'starter-kit') {
+            newQty = Math.max(1, item.quantity + (delta > 0 ? 1 : -1));
+          } else if (delta < 0) {
             newQty = Math.max(10, item.quantity - 10);
           } else {
             const roundedBase = Math.floor(item.quantity / 10) * 10;
@@ -786,8 +842,9 @@ export default function KriaTechPortfolioPage({ onBackToStore }: Props) {
         sizeLabel: it.sizeLabel,
         dimensions: it.dimensions || '',
         quantity: it.quantity,
+        eligibleForCombinedQty: it.isEligible,
         unitPrice: it.effectiveUnitPrice,
-        originalUnitPrice: it.regularUnitPrice,
+        originalUnitPrice: it.originalUnitPrice,
         totalPrice: it.lineTotal
       }));
     });
@@ -805,8 +862,9 @@ export default function KriaTechPortfolioPage({ onBackToStore }: Props) {
         sizeLabel: it.sizeLabel,
         dimensions: it.dimensions || '',
         quantity: it.quantity,
+        eligibleForCombinedQty: it.isEligible,
         unitPrice: it.effectiveUnitPrice,
-        originalUnitPrice: it.regularUnitPrice,
+        originalUnitPrice: it.originalUnitPrice,
         totalPrice: it.lineTotal
       }));
     });
@@ -833,10 +891,12 @@ export default function KriaTechPortfolioPage({ onBackToStore }: Props) {
     cartPricingResult.items.forEach((it, idx) => {
       const formattedUnitPrice = it.effectiveUnitPrice % 1 === 0 ? it.effectiveUnitPrice.toString() : it.effectiveUnitPrice.toFixed(2);
       const formattedTotalPrice = it.lineTotal.toLocaleString('en-IN', { minimumFractionDigits: it.lineTotal % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+      const unitSuffix = it.productId === 'starter-kit' ? 'kit' : 'pc';
+      const qtyUnit = it.productId === 'starter-kit' ? (it.quantity === 1 ? 'kit' : 'kits') : 'pcs';
       msg += `${idx + 1}. *${it.productName}*\n`;
       msg += `   • Size: ${it.sizeLabel} (${it.dimensions || ''})\n`;
-      msg += `   • Quantity: ${it.quantity} pcs\n`;
-      msg += `   • Wholesale Price: ₹${formattedUnitPrice}/pc (₹${formattedTotalPrice})\n\n`;
+      msg += `   • Quantity: ${it.quantity} ${qtyUnit}\n`;
+      msg += `   • Price: ₹${formattedUnitPrice}/${unitSuffix} (₹${formattedTotalPrice})\n\n`;
     });
 
     msg += `─────────────────────────\n`;
@@ -1026,7 +1086,7 @@ Please confirm bulk order placement and dispatch timeline.`;
                   onMouseMove={handlePreviewMouseMove}
                 >
                   {/* Stable Frame Display: shows respective size image without changing container dimensions */}
-                  {activeGalleryTab === 'frame' ? (
+                  {activeGalleryTab === 'frame' || (activeGalleryTab === 'magnets' && !currentSize?.label.includes('4 × 4')) ? (
                     <div className="relative w-full h-full flex items-center justify-center p-2 overflow-hidden">
                       <img
                         src={currentSize?.previewImage || activeProduct.image}
@@ -1043,7 +1103,7 @@ Please confirm bulk order placement and dispatch timeline.`;
                       <img
                         src={
                           activeGalleryTab === 'magnets'
-                            ? (currentSize?.label.includes('4 × 4') ? '/images/magnet_spec_6x2mm.jpg' : '/images/magnet_spec_4x2mm.jpg')
+                            ? '/images/magnet_spec_6x2mm.jpg'
                             : activeGalleryTab === 'how_to_use'
                             ? '/images/guide_easy_photo_frame_setup.png'
                             : activeGalleryTab === 'on_fridge'
@@ -1077,16 +1137,18 @@ Please confirm bulk order placement and dispatch timeline.`;
                   <span>Hover over the image to zoom</span>
                 </div>
 
-                {/* 5 Interactive Thumbnails Gallery Row (Including Genuine Neodymium Magnets Spec) */}
-                <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5 mt-4">
+                {/* Interactive Thumbnails Gallery Row */}
+                <div className={`grid ${currentSize?.label.includes('4 × 4') ? 'grid-cols-5' : 'grid-cols-4'} gap-1.5 sm:gap-2.5 mt-4`}>
                   {[
                     { id: 'frame' as const, label: 'Frame Photo', image: currentSize?.previewImage || activeProduct.image, isShape: true },
-                    { 
-                      id: 'magnets' as const, 
-                      label: currentSize?.label.includes('4 × 4') ? '6×2mm Mag' : '4×2mm Mag', 
-                      image: currentSize?.label.includes('4 × 4') ? '/images/magnet_spec_6x2mm.jpg' : '/images/magnet_spec_4x2mm.jpg', 
-                      isShape: true 
-                    },
+                    ...(currentSize?.label.includes('4 × 4')
+                      ? [{
+                          id: 'magnets' as const,
+                          label: '6×2mm Mag',
+                          image: '/images/magnet_spec_6x2mm.jpg',
+                          isShape: true
+                        }]
+                      : []),
                     { id: 'how_to_use' as const, label: 'How to Use', image: '/images/guide_easy_photo_frame_setup.png', isShape: false },
                     { id: 'on_fridge' as const, label: 'On Fridge', image: '/images/fridge_memories_wedding_moments.png', isShape: false },
                     { id: 'gift_box' as const, label: 'Gift Box', image: '/images/premium_magnetic_photo_frame_design.png', isShape: false }
@@ -1388,8 +1450,17 @@ Please confirm bulk order placement and dispatch timeline.`;
 
 
 
-                {/* Direct WhatsApp CTA Button */}
+                {/* Direct Add to Cart + WhatsApp CTA Buttons */}
                 <div className="space-y-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={handleAddStarterKitToCart}
+                    className="w-full inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#1E1B18] hover:bg-[#8C6436] text-white text-xs font-bold uppercase tracking-[0.16em] shadow-md hover:shadow-lg transition-all cursor-pointer group"
+                  >
+                    <ShoppingCart className="h-4.5 w-4.5 text-[#E5D7C5] group-hover:scale-110 transition-transform" />
+                    <span>Add Starter Kit to Cart · ₹999</span>
+                  </button>
+
                   <a
                     href={waLink("Hi KRIA Tech! I would like to order the Kria Tech Demo Starter Kit (₹999 Special Starter Kit Price: 20 Acrylic Frames in different sizes & shapes + 4 FREE Bonus Keychains — 24 Pieces Total). Please confirm order placement and dispatch timeline.")}
                     target="_blank"
@@ -1401,7 +1472,7 @@ Please confirm bulk order placement and dispatch timeline.`;
                   </a>
 
                   <p className="text-[11px] font-mono text-center text-[#8C7A68]">
-                    🔒 No upfront payment needed · Chat with us on WhatsApp to place your bulk order
+                    🔒 No upfront payment needed · Add to cart or chat with us on WhatsApp
                   </p>
                 </div>
               </div>
@@ -1642,12 +1713,21 @@ Please confirm bulk order placement and dispatch timeline.`;
                     </div>
                   </div>
 
-                  {/* Below Buttons: Button to inspect kit + CTA for WhatsApp order */}
-                  <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
+                  {/* Below Buttons: View kit, Add to Cart + CTA for WhatsApp order */}
+                  <div className="pt-1 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 sm:gap-3">
+                    <button
+                      type="button"
+                      onClick={handleAddStarterKitToCart}
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-[#1E1B18] hover:bg-[#8C6436] text-white text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] shadow-md transition-all cursor-pointer group"
+                    >
+                      <ShoppingCart className="h-4 w-4 text-[#E5D7C5] group-hover:scale-110 transition-transform" />
+                      <span>Add to Cart</span>
+                    </button>
+
                     <button
                       type="button"
                       onClick={handleOpenStarterKit}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-[#1E1B18] hover:bg-[#8C6436] text-white text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] shadow-md transition-all cursor-pointer group"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-white border border-[#D8C5B0] hover:bg-[#FAF3EA] text-[#1E1B18] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] shadow-xs transition-all cursor-pointer group"
                     >
                       <span>View Demo Starter Kit</span>
                       <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
@@ -2208,7 +2288,7 @@ Please confirm bulk order placement and dispatch timeline.`;
                     </span>
                   ) : (
                     <span className="text-emerald-700 font-bold">
-                      🎉 Highest Wholesale Tier Unlocked (2,000+ pcs)!
+                      🎉 Highest Wholesale Tier Unlocked (1,000+ pcs)!
                     </span>
                   )}
                   <span className="font-bold text-[#1E1B18]">{cartPricingResult.milestone.progressPercentage}%</span>
@@ -2262,14 +2342,14 @@ Please confirm bulk order placement and dispatch timeline.`;
                         </p>
                         <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#8A7969]">
                           <span className="text-[#1E1B18] font-bold">
-                            ₹{item.effectiveUnitPrice % 1 === 0 ? item.effectiveUnitPrice : item.effectiveUnitPrice.toFixed(2)}/pc
+                            ₹{item.effectiveUnitPrice % 1 === 0 ? item.effectiveUnitPrice : item.effectiveUnitPrice.toFixed(2)}/{item.productId === 'starter-kit' ? 'kit' : 'pc'}
                           </span>
                           {item.originalUnitPrice > item.effectiveUnitPrice && (
                             <span className="line-through text-stone-400" title="Original Retail MRP">
                               ₹{item.originalUnitPrice}
                             </span>
                           )}
-                          <span>× {item.quantity} pcs</span>
+                          <span>× {item.quantity} {item.productId === 'starter-kit' ? (item.quantity === 1 ? 'kit' : 'kits') : 'pcs'}</span>
                         </div>
                       </div>
                     </div>
@@ -2349,8 +2429,8 @@ Please confirm bulk order placement and dispatch timeline.`;
                   </div>
                 </div>
 
-                {/* Submit All to WhatsApp — Unlocked when min quantity is 50 pcs */}
-                {cartPricingResult.totalCartQty >= 50 ? (
+                {/* Submit All to WhatsApp — Unlocked when eligible bulk qty is >= 50 pcs or Starter Kit only */}
+                {cartPricingResult.totalEligibleQty === 0 || cartPricingResult.totalEligibleQty >= 50 ? (
                   <a
                     href={waLink(buildMultiCartWhatsAppMessage())}
                     target="_blank"
@@ -2358,7 +2438,9 @@ Please confirm bulk order placement and dispatch timeline.`;
                     className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#25D366] to-[#1EBE5D] text-white text-xs sm:text-sm font-bold uppercase tracking-[0.14em] shadow-[0_6px_22px_rgba(37,211,102,0.35)] hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
                   >
                     <MessageCircle className="h-4.5 w-4.5" />
-                    <span>Order All on WhatsApp ({cartPricingResult.totalCartQty} pcs)</span>
+                    <span>
+                      Order All on WhatsApp ({cartPricingResult.totalEligibleQty > 0 ? `${cartPricingResult.totalEligibleQty} pcs` : `${cartPricingResult.totalCartQty} ${cartPricingResult.totalCartQty === 1 ? 'kit' : 'kits'}`})
+                    </span>
                   </a>
                 ) : (
                   <div className="space-y-2">
@@ -2368,10 +2450,10 @@ Please confirm bulk order placement and dispatch timeline.`;
                       className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl bg-stone-200 text-stone-500 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] cursor-not-allowed border border-stone-300"
                     >
                       <MessageCircle className="h-4.5 w-4.5 text-stone-400" />
-                      <span>Order All on WhatsApp ({cartPricingResult.totalCartQty} pcs)</span>
+                      <span>Order All on WhatsApp ({cartPricingResult.totalEligibleQty} pcs)</span>
                     </button>
                     <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-center text-xs font-mono text-amber-800">
-                      ⚠️ Minimum wholesale order is <strong>50 pcs</strong>. Add <strong>{50 - cartPricingResult.totalCartQty} more pcs</strong> to unlock WhatsApp ordering.
+                      ⚠️ Minimum wholesale order is <strong>50 pcs</strong>. Add <strong>{50 - cartPricingResult.totalEligibleQty} more pcs</strong> to unlock WhatsApp ordering.
                     </div>
                   </div>
                 )}

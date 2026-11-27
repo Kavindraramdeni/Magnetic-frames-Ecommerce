@@ -103,8 +103,8 @@ test('Wholesale Pricing Suite - Scenario 4: Mixed models reaching exactly 1,000 
 
   assert.equal(result.totalEligibleQty, 1000);
   assert.equal(result.milestone.currentTierMinQty, 1000);
-  assert.equal(result.milestone.nextTierMinQty, 2000);
-  assert.equal(result.milestone.piecesNeededForNextTier, 1000);
+  assert.equal(result.milestone.nextTierMinQty, null);
+  assert.equal(result.milestone.piecesNeededForNextTier, 0);
 
   // 1,000-piece tier prices:
   // Square 2×2" -> ₹25.00
@@ -131,8 +131,8 @@ test('Wholesale Pricing Suite - Scenario 5: Mixed models exceeding 1,000 pieces'
 
   assert.equal(result.totalEligibleQty, 1250);
   assert.equal(result.milestone.currentTierMinQty, 1000);
-  assert.equal(result.milestone.nextTierMinQty, 2000);
-  assert.equal(result.milestone.piecesNeededForNextTier, 750);
+  assert.equal(result.milestone.nextTierMinQty, null);
+  assert.equal(result.milestone.piecesNeededForNextTier, 0);
 
   // Square 2×2" at 1,000+ -> ₹25.00
   // Circle 3×3" at 1,000+ -> ₹30.00

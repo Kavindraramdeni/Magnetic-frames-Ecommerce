@@ -12,7 +12,7 @@
  */
 
 export interface WholesaleTier {
-  minQty: number;      // e.g. 0 (Regular), 50, 100, 200, 300, 500, 1000, 2000
+  minQty: number;      // e.g. 0 (Regular), 50, 100, 200, 300, 500, 1000
   price: number;       // Unit price in INR (₹) at this tier
   label?: string;      // e.g. "Regular (<50)", "50+ pcs", "100+ pcs", etc.
 }
@@ -75,7 +75,7 @@ export interface CombinedCartPricingResult {
 }
 
 // Standard wholesale threshold boundaries
-export const STANDARD_TIER_THRESHOLDS = [0, 50, 100, 200, 300, 500, 1000, 2000];
+export const STANDARD_TIER_THRESHOLDS = [0, 50, 100, 200, 300, 500, 1000];
 
 /**
  * Default verified B2B wholesale pricing configurations based on
@@ -96,8 +96,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 27.0, label: '200+ pcs' },
       { minQty: 300, price: 26.5, label: '300+ pcs' },
       { minQty: 500, price: 26.0, label: '500+ pcs' },
-      { minQty: 1000, price: 25.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 24.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 25.0, label: '1,000+ pcs' }
     ]
   },
   {
@@ -113,8 +112,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 35.0, label: '200+ pcs' },
       { minQty: 300, price: 34.5, label: '300+ pcs' },
       { minQty: 500, price: 34.0, label: '500+ pcs' },
-      { minQty: 1000, price: 33.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 32.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 33.0, label: '1,000+ pcs' }
     ]
   },
   {
@@ -130,8 +128,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 50.0, label: '200+ pcs' },
       { minQty: 300, price: 49.5, label: '300+ pcs' },
       { minQty: 500, price: 49.0, label: '500+ pcs' },
-      { minQty: 1000, price: 48.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 47.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 48.0, label: '1,000+ pcs' }
     ]
   },
 
@@ -149,8 +146,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 35.0, label: '200+ pcs' },
       { minQty: 300, price: 34.5, label: '300+ pcs' },
       { minQty: 500, price: 34.0, label: '500+ pcs' },
-      { minQty: 1000, price: 33.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 32.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 33.0, label: '1,000+ pcs' }
     ]
   },
   {
@@ -166,8 +162,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 40.0, label: '200+ pcs' },
       { minQty: 300, price: 39.5, label: '300+ pcs' },
       { minQty: 500, price: 39.0, label: '500+ pcs' },
-      { minQty: 1000, price: 38.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 37.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 38.0, label: '1,000+ pcs' }
     ]
   },
   {
@@ -183,8 +178,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 60.0, label: '200+ pcs' },
       { minQty: 300, price: 59.5, label: '300+ pcs' },
       { minQty: 500, price: 59.0, label: '500+ pcs' },
-      { minQty: 1000, price: 58.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 57.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 58.0, label: '1,000+ pcs' }
     ]
   },
 
@@ -202,8 +196,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 24.0, label: '200+ pcs' },
       { minQty: 300, price: 23.5, label: '300+ pcs' },
       { minQty: 500, price: 23.0, label: '500+ pcs' },
-      { minQty: 1000, price: 22.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 21.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 22.0, label: '1,000+ pcs' }
     ]
   },
   {
@@ -219,8 +212,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 32.0, label: '200+ pcs' },
       { minQty: 300, price: 31.5, label: '300+ pcs' },
       { minQty: 500, price: 31.0, label: '500+ pcs' },
-      { minQty: 1000, price: 30.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 29.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 30.0, label: '1,000+ pcs' }
     ]
   },
   {
@@ -236,8 +228,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 46.0, label: '200+ pcs' },
       { minQty: 300, price: 45.5, label: '300+ pcs' },
       { minQty: 500, price: 45.0, label: '500+ pcs' },
-      { minQty: 1000, price: 44.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 43.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 44.0, label: '1,000+ pcs' }
     ]
   },
 
@@ -255,8 +246,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 24.0, label: '200+ pcs' },
       { minQty: 300, price: 23.5, label: '300+ pcs' },
       { minQty: 500, price: 23.0, label: '500+ pcs' },
-      { minQty: 1000, price: 22.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 21.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 22.0, label: '1,000+ pcs' }
     ]
   },
   {
@@ -272,8 +262,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 32.0, label: '200+ pcs' },
       { minQty: 300, price: 31.5, label: '300+ pcs' },
       { minQty: 500, price: 31.0, label: '500+ pcs' },
-      { minQty: 1000, price: 30.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 29.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 30.0, label: '1,000+ pcs' }
     ]
   },
   {
@@ -289,8 +278,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 46.0, label: '200+ pcs' },
       { minQty: 300, price: 45.5, label: '300+ pcs' },
       { minQty: 500, price: 45.0, label: '500+ pcs' },
-      { minQty: 1000, price: 44.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 43.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 44.0, label: '1,000+ pcs' }
     ]
   },
 
@@ -308,8 +296,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 29.0, label: '200+ pcs' },
       { minQty: 300, price: 28.5, label: '300+ pcs' },
       { minQty: 500, price: 28.0, label: '500+ pcs' },
-      { minQty: 1000, price: 27.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 26.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 27.0, label: '1,000+ pcs' }
     ]
   },
   {
@@ -325,8 +312,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 35.0, label: '200+ pcs' },
       { minQty: 300, price: 34.5, label: '300+ pcs' },
       { minQty: 500, price: 34.0, label: '500+ pcs' },
-      { minQty: 1000, price: 33.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 32.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 33.0, label: '1,000+ pcs' }
     ]
   },
   {
@@ -342,8 +328,7 @@ export const DEFAULT_PRODUCT_PRICING_CONFIGS: ProductVariantPricingConfig[] = [
       { minQty: 200, price: 35.0, label: '200+ pcs' },
       { minQty: 300, price: 34.5, label: '300+ pcs' },
       { minQty: 500, price: 34.0, label: '500+ pcs' },
-      { minQty: 1000, price: 33.0, label: '1,000+ pcs' },
-      { minQty: 2000, price: 32.0, label: '2,000+ pcs' }
+      { minQty: 1000, price: 33.0, label: '1,000+ pcs' }
     ]
   }
 ];
