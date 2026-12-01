@@ -66,7 +66,7 @@ const PRODUCTS: Product[] = [
     name: 'Classic Rectangle',
     tagline: 'Architectural & Landscape Panorama',
     subtitle: 'Personalised acrylic magnetic rectangle frame',
-    image: '/images/prod_thumb_rectangle.png',
+    image: '/images/magnetic-acrylic-photo-frame-rectangle-hyderabad.webp',
     category: 'Landscape & Panorama',
     sizes: [
       { label: '3.5 × 2.5"', dimensions: '3.5 × 2.5 inch', basePrice: 64, originalPrice: 99, previewImage: '/images/dimension_preview_3.5x2.5.png' },
@@ -81,7 +81,7 @@ const PRODUCTS: Product[] = [
     name: 'Minimal Square',
     tagline: 'Geometric Balance & Modern Grids',
     subtitle: 'Personalised acrylic magnetic square frame',
-    image: '/images/prod_thumb_square.png',
+    image: '/images/magnetic-acrylic-photo-frame-square-hyderabad.webp',
     category: 'Grid & Modern Living',
     sizes: [
       { label: '2 × 2"', dimensions: '2 × 2 inch', basePrice: 49, originalPrice: 79, previewImage: '/images/dimension_preview_square_2x2.jpg' },
@@ -96,7 +96,7 @@ const PRODUCTS: Product[] = [
     name: 'Minimal Circle',
     tagline: 'Infinite Symmetry & Contemporary Zen',
     subtitle: 'Personalised acrylic magnetic circle frame',
-    image: '/images/prod_thumb_circle.png',
+    image: '/images/magnetic-acrylic-photo-frame-circle-hyderabad.webp',
     category: 'Modern Living',
     sizes: [
       { label: '2 × 2"', dimensions: '2 × 2 inch', basePrice: 49, originalPrice: 79, previewImage: '/images/dimension_preview_circle_2x2.png' },
@@ -111,7 +111,7 @@ const PRODUCTS: Product[] = [
     name: 'Sculpted Heart',
     tagline: 'Romance & Everlasting Keepsakes',
     subtitle: 'Personalised acrylic magnetic heart frame',
-    image: '/images/prod_thumb_heart.png',
+    image: '/images/magnetic-acrylic-photo-frame-heart-hyderabad.webp',
     category: 'Celebration & Gifting',
     sizes: [
       { label: '2 × 2"', dimensions: '2 × 2 inch', basePrice: 49, originalPrice: 79, previewImage: '/images/dimension_preview_heart_2x2.png' },
@@ -126,7 +126,7 @@ const PRODUCTS: Product[] = [
     name: 'Keychains',
     tagline: 'Pocket Luxury & Daily Companions',
     subtitle: 'Dual-sided 2mm acrylic photo keychain with metallic swivel ring',
-    image: '/images/prod_thumb_keychain.jpg',
+    image: '/images/custom-acrylic-photo-keychain-hyderabad.webp',
     category: 'Keychains & Accessories',
     sizes: [
       { label: '2.5"', dimensions: '2.5 inch Circle with Ring', shapeName: 'Circle', basePrice: 32, originalPrice: 59, previewImage: '/images/keychain_circle_official.jpg' },
@@ -1580,7 +1580,9 @@ Please confirm bulk order placement and dispatch timeline.`;
                     <div className={`relative h-32 sm:h-64 rounded-xl sm:rounded-2xl bg-gradient-to-b ${prod.bgGlow} flex items-center justify-center p-1.5 sm:p-2 overflow-hidden mb-2 sm:mb-3.5 transition-transform duration-300 group-hover:scale-[1.02]`}>
                       <img
                         src={prod.image}
-                        alt={`${prod.name} — Wholesale Custom 2mm Acrylic Photo Fridge Magnet by KRIA Tech`}
+                        alt={`${prod.name} — Magnetic acrylic photo frame by KRIA Tech Hyderabad`}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-contain filter drop-shadow-[0_8px_18px_rgba(90,60,30,0.18)] group-hover:scale-110 transition-transform duration-500"
                       />
                       <div className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5">
