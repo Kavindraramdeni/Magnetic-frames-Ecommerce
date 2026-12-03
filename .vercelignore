@@ -1,0 +1,14 @@
+node_modules/
+.git/
+.env
+.env.*
+!.env.example
+kria-ai/
+data/
+tests/
+scripts/
+supabase/
+*.md
+*.log
+*.db
+*.sqlite*

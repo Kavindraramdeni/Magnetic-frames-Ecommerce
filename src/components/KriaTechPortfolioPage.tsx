@@ -69,9 +69,9 @@ const PRODUCTS: Product[] = [
     image: '/images/magnetic-acrylic-photo-frame-rectangle-hyderabad.webp',
     category: 'Landscape & Panorama',
     sizes: [
-      { label: '3.5 × 2.5"', dimensions: '3.5 × 2.5 inch', basePrice: 64, originalPrice: 99, previewImage: '/images/dimension_preview_3.5x2.5.png' },
-      { label: '3 × 4"', dimensions: '3 × 4 inch', basePrice: 75, originalPrice: 119, previewImage: '/images/dimension_preview_3x4.png' },
-      { label: '6 × 4"', dimensions: '6 × 4 inch', basePrice: 113, originalPrice: 179, previewImage: '/images/dimension_preview_6x4.png' }
+      { label: '3.5 × 2.5"', dimensions: '3.5 × 2.5 inch', basePrice: 64, originalPrice: 99, previewImage: '/images/dimension_preview_3.5x2.5.webp' },
+      { label: '3 × 4"', dimensions: '3 × 4 inch', basePrice: 75, originalPrice: 119, previewImage: '/images/dimension_preview_3x4.webp' },
+      { label: '6 × 4"', dimensions: '6 × 4 inch', basePrice: 113, originalPrice: 179, previewImage: '/images/dimension_preview_6x4.webp' }
     ],
     accentColor: '#365349',
     bgGlow: 'from-emerald-100/60 via-sand-50/40 to-transparent'
@@ -84,9 +84,9 @@ const PRODUCTS: Product[] = [
     image: '/images/magnetic-acrylic-photo-frame-square-hyderabad.webp',
     category: 'Grid & Modern Living',
     sizes: [
-      { label: '2 × 2"', dimensions: '2 × 2 inch', basePrice: 49, originalPrice: 79, previewImage: '/images/dimension_preview_square_2x2.jpg' },
-      { label: '3 × 3"', dimensions: '3 × 3 inch', basePrice: 65, originalPrice: 99, previewImage: '/images/dimension_preview_square_3x3.jpg' },
-      { label: '4 × 4"', dimensions: '4 × 4 inch', basePrice: 88, originalPrice: 139, previewImage: '/images/dimension_preview_square_4x4.jpg' }
+      { label: '2 × 2"', dimensions: '2 × 2 inch', basePrice: 49, originalPrice: 79, previewImage: '/images/dimension_preview_square_2x2.webp' },
+      { label: '3 × 3"', dimensions: '3 × 3 inch', basePrice: 65, originalPrice: 99, previewImage: '/images/dimension_preview_square_3x3.webp' },
+      { label: '4 × 4"', dimensions: '4 × 4 inch', basePrice: 88, originalPrice: 139, previewImage: '/images/dimension_preview_square_4x4.webp' }
     ],
     accentColor: '#A3704C',
     bgGlow: 'from-amber-100/60 via-stone-50/40 to-transparent'
@@ -99,9 +99,9 @@ const PRODUCTS: Product[] = [
     image: '/images/magnetic-acrylic-photo-frame-circle-hyderabad.webp',
     category: 'Modern Living',
     sizes: [
-      { label: '2 × 2"', dimensions: '2 × 2 inch', basePrice: 49, originalPrice: 79, previewImage: '/images/dimension_preview_circle_2x2.png' },
-      { label: '3 × 3"', dimensions: '3 × 3 inch', basePrice: 65, originalPrice: 99, previewImage: '/images/dimension_preview_circle_3x3.png' },
-      { label: '4 × 4"', dimensions: '4 × 4 inch', basePrice: 88, originalPrice: 139, previewImage: '/images/dimension_preview_circle_4x4.png' }
+      { label: '2 × 2"', dimensions: '2 × 2 inch', basePrice: 49, originalPrice: 79, previewImage: '/images/dimension_preview_circle_2x2.webp' },
+      { label: '3 × 3"', dimensions: '3 × 3 inch', basePrice: 65, originalPrice: 99, previewImage: '/images/dimension_preview_circle_3x3.webp' },
+      { label: '4 × 4"', dimensions: '4 × 4 inch', basePrice: 88, originalPrice: 139, previewImage: '/images/dimension_preview_circle_4x4.webp' }
     ],
     accentColor: '#4A6B82',
     bgGlow: 'from-sky-100/60 via-amber-50/40 to-transparent'
@@ -114,9 +114,9 @@ const PRODUCTS: Product[] = [
     image: '/images/magnetic-acrylic-photo-frame-heart-hyderabad.webp',
     category: 'Celebration & Gifting',
     sizes: [
-      { label: '2 × 2"', dimensions: '2 × 2 inch', basePrice: 49, originalPrice: 79, previewImage: '/images/dimension_preview_heart_2x2.png' },
-      { label: '3 × 3"', dimensions: '3 × 3 inch', basePrice: 65, originalPrice: 99, previewImage: '/images/dimension_preview_heart_3x3.png' },
-      { label: '4 × 4"', dimensions: '4 × 4 inch', basePrice: 88, originalPrice: 139, previewImage: '/images/dimension_preview_heart_4x4.png' }
+      { label: '2 × 2"', dimensions: '2 × 2 inch', basePrice: 49, originalPrice: 79, previewImage: '/images/dimension_preview_heart_2x2.webp' },
+      { label: '3 × 3"', dimensions: '3 × 3 inch', basePrice: 65, originalPrice: 99, previewImage: '/images/dimension_preview_heart_3x3.webp' },
+      { label: '4 × 4"', dimensions: '4 × 4 inch', basePrice: 88, originalPrice: 139, previewImage: '/images/dimension_preview_heart_4x4.webp' }
     ],
     accentColor: '#B76E79',
     bgGlow: 'from-rose-100/60 via-pink-50/40 to-transparent'
@@ -129,8 +129,8 @@ const PRODUCTS: Product[] = [
     image: '/images/custom-acrylic-photo-keychain-hyderabad.webp',
     category: 'Keychains & Accessories',
     sizes: [
-      { label: '2.5"', dimensions: '2.5 inch Circle with Ring', shapeName: 'Circle', basePrice: 32, originalPrice: 59, previewImage: '/images/keychain_circle_official.jpg' },
-      { label: '2 × 3"', dimensions: '2 × 3 inch Rectangle with Ring', shapeName: 'Rectangle', basePrice: 38, originalPrice: 69, previewImage: '/images/keychain_square_official.jpg' }
+      { label: '2.5"', dimensions: '2.5 inch Circle with Ring', shapeName: 'Circle', basePrice: 32, originalPrice: 59, previewImage: '/images/keychain_circle_official.webp' },
+      { label: '2 × 3"', dimensions: '2 × 3 inch Rectangle with Ring', shapeName: 'Rectangle', basePrice: 38, originalPrice: 69, previewImage: '/images/keychain_square_official.webp' }
     ],
     accentColor: '#D97706',
     bgGlow: 'from-orange-100/60 via-amber-50/40 to-transparent'
@@ -200,31 +200,31 @@ function getTierUnitRate(productId: string, sizeLabel: string, totalPcs: number,
 // Sliding images for Hero Carousel
 const HERO_SLIDES = [
   {
-    image: '/images/hero_1.jpg',
+    image: '/images/hero_1.webp',
     title: 'Diamond-Cut Acrylic Frame Magnets',
     subtitle: 'Laser-contoured 2mm monolithic cast acrylic handcrafted in Hyderabad',
     badge: 'Real Lifestyle Gallery'
   },
   {
-    image: '/images/hero_2.jpg',
+    image: '/images/hero_2.webp',
     title: 'Optically Clear Monolithic Acrylic',
     subtitle: 'Fade-proof photographic clarity backed by rare-earth neodymium magnetic cores',
     badge: 'Optical Clarity'
   },
   {
-    image: '/images/hero_3.jpg',
+    image: '/images/hero_3.webp',
     title: 'Demo Starter Kit · 24 Pieces for ₹999',
     subtitle: 'Includes 20 acrylic frames in different sizes & shapes + 4 FREE bonus keychains with free delivery',
     badge: 'Special Value Offer'
   },
   {
-    image: '/images/hero_4.jpg',
+    image: '/images/hero_4.webp',
     title: 'Precision Hand-Polished Mirror Bevels',
     subtitle: 'Zero fading, zero yellowing, and 100% moisture-sealed protection',
     badge: 'Factory Direct'
   },
   {
-    image: '/images/hero_5.jpg',
+    image: '/images/hero_5.webp',
     title: 'Curated Keepsakes For Every Living Space',
     subtitle: 'Architectural minimalism engineered for refrigerators, study desks & metallic surfaces',
     badge: 'Monolithic Cast Glass'
@@ -267,7 +267,7 @@ const STARTER_KIT_ITEMS = [
     subtitle: 'Balanced square ratio for candid memories',
     category: 'Fridge Magnet',
     badge: 'Square',
-    image: '/images/shape_square_romantic_embrace.png',
+    image: '/images/shape_square_romantic_embrace.webp',
     aspectRatio: 'aspect-square',
     roundedClass: 'rounded-2xl',
     isBonus: false
@@ -280,7 +280,7 @@ const STARTER_KIT_ITEMS = [
     category: 'Fridge Magnet',
     badge: 'Most Selling',
     badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
-    image: '/images/shape_rectangle_wedding_portrait.png',
+    image: '/images/shape_rectangle_wedding_portrait.webp',
     aspectRatio: 'aspect-[2.5/3.5]',
     roundedClass: 'rounded-2xl',
     isBonus: false
@@ -292,7 +292,7 @@ const STARTER_KIT_ITEMS = [
     subtitle: 'Substantial portrait frame for fridge & desk',
     category: 'Fridge Magnet',
     badge: 'Medium',
-    image: '/images/joyful_toddler_acrylic_frame.png',
+    image: '/images/joyful_toddler_acrylic_frame.webp',
     aspectRatio: 'aspect-[3/4]',
     roundedClass: 'rounded-2xl',
     isBonus: false
@@ -304,7 +304,7 @@ const STARTER_KIT_ITEMS = [
     subtitle: 'Laser-contoured heart perimeter for couples',
     category: 'Fridge Magnet',
     badge: 'Heart',
-    image: '/images/shape_heart_romantic_wedding.png',
+    image: '/images/shape_heart_romantic_wedding.webp',
     aspectRatio: 'aspect-square',
     roundedClass: 'rounded-[2rem]',
     isBonus: false,
@@ -317,7 +317,7 @@ const STARTER_KIT_ITEMS = [
     subtitle: 'Radial symmetry with hand-buffed perimeter',
     category: 'Fridge Magnet',
     badge: 'Circle',
-    image: '/images/shape_circle_family_furry_friend.png',
+    image: '/images/shape_circle_family_furry_friend.webp',
     aspectRatio: 'aspect-square',
     roundedClass: 'rounded-full',
     isBonus: false
@@ -329,7 +329,7 @@ const STARTER_KIT_ITEMS = [
     subtitle: 'Undulating scalloped edge cloud silhouette',
     category: 'Fridge Magnet',
     badge: 'Artisanal Scallop',
-    image: '/images/cloud_scalloped_2.5x3.5_official.jpg',
+    image: '/images/cloud_scalloped_2.5x3.5_official.webp',
     aspectRatio: 'aspect-[2.5/3.5]',
     roundedClass: 'rounded-3xl border-dashed',
     isBonus: false
@@ -341,7 +341,7 @@ const STARTER_KIT_ITEMS = [
     subtitle: 'Horizontal scalloped cloud for landscapes',
     category: 'Fridge Magnet',
     badge: 'Landscape Cloud',
-    image: '/images/cloud_scalloped_3x4_official.jpg',
+    image: '/images/cloud_scalloped_3x4_official.webp',
     aspectRatio: 'aspect-[3/4]',
     roundedClass: 'rounded-3xl border-dashed',
     isBonus: false
@@ -353,7 +353,7 @@ const STARTER_KIT_ITEMS = [
     subtitle: 'Vertical 3-photo story timeline bookmark',
     category: 'Fridge Magnet',
     badge: '3-Photo Strip',
-    image: '/images/filmstrip_3photo_official.jpg',
+    image: '/images/filmstrip_3photo_official.webp',
     aspectRatio: 'aspect-[2.25/6]',
     roundedClass: 'rounded-xl',
     isBonus: false,
@@ -367,7 +367,7 @@ const STARTER_KIT_ITEMS = [
     category: 'Fridge Magnet',
     badge: 'Most Selling',
     badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
-    image: '/images/dimension_preview_6x4.png',
+    image: '/images/dimension_preview_6x4.webp',
     aspectRatio: 'aspect-[6/4]',
     roundedClass: 'rounded-2xl',
     isBonus: false
@@ -380,7 +380,7 @@ const STARTER_KIT_ITEMS = [
     category: 'Adhesive Frame',
     badge: 'No Magnet (Adhesive)',
     badgeColor: 'bg-blue-50 text-blue-900 border-blue-200',
-    image: '/images/dimension_preview_3.5x2.5.png',
+    image: '/images/dimension_preview_3.5x2.5.webp',
     aspectRatio: 'aspect-[2.5/3.5]',
     roundedClass: 'rounded-2xl',
     isBonus: false
@@ -393,7 +393,7 @@ const STARTER_KIT_ITEMS = [
     category: 'Bonus Gift',
     badge: 'FREE OFFER GIFT',
     badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300 font-bold',
-    image: '/images/keychain_backpack_lifestyle.png',
+    image: '/images/keychain_backpack_lifestyle.webp',
     aspectRatio: 'aspect-square',
     roundedClass: 'rounded-full',
     isBonus: true,
@@ -407,7 +407,7 @@ const STARTER_KIT_ITEMS = [
     category: 'Bonus Gift',
     badge: 'FREE OFFER GIFT',
     badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300 font-bold',
-    image: '/images/keychain_casual_lifestyle.png',
+    image: '/images/keychain_casual_lifestyle.webp',
     aspectRatio: 'aspect-[1.4/2]',
     roundedClass: 'rounded-xl',
     isBonus: true,
@@ -765,7 +765,7 @@ export default function KriaTechPortfolioPage({ onBackToStore }: Props) {
       id: `starter-kit_${Date.now()}`,
       productId: 'starter-kit',
       productName: 'Demo Starter Kit (24 Pieces)',
-      productImage: '/images/starter_kit_complete_fridge_collection.jpg',
+      productImage: '/images/starter_kit_complete_fridge_collection.webp',
       sizeLabel: '24 Pieces Box Set',
       dimensions: '20 Acrylic Frames + 4 Free Keychains',
       quantity: 1,
@@ -1103,12 +1103,12 @@ Please confirm bulk order placement and dispatch timeline.`;
                       <img
                         src={
                           activeGalleryTab === 'magnets'
-                            ? '/images/magnet_spec_6x2mm.jpg'
+                            ? '/images/magnet_spec_6x2mm.webp'
                             : activeGalleryTab === 'how_to_use'
-                            ? '/images/guide_easy_photo_frame_setup.png'
+                            ? '/images/guide_easy_photo_frame_setup.webp'
                             : activeGalleryTab === 'on_fridge'
-                            ? '/images/fridge_memories_wedding_moments.png'
-                            : '/images/premium_magnetic_photo_frame_design.png'
+                            ? '/images/fridge_memories_wedding_moments.webp'
+                            : '/images/premium_magnetic_photo_frame_design.webp'
                         }
                         alt={activeGalleryTab}
                         style={{
@@ -1145,13 +1145,13 @@ Please confirm bulk order placement and dispatch timeline.`;
                       ? [{
                           id: 'magnets' as const,
                           label: '6×2mm Mag',
-                          image: '/images/magnet_spec_6x2mm.jpg',
+                          image: '/images/magnet_spec_6x2mm.webp',
                           isShape: true
                         }]
                       : []),
-                    { id: 'how_to_use' as const, label: 'How to Use', image: '/images/guide_easy_photo_frame_setup.png', isShape: false },
-                    { id: 'on_fridge' as const, label: 'On Fridge', image: '/images/fridge_memories_wedding_moments.png', isShape: false },
-                    { id: 'gift_box' as const, label: 'Gift Box', image: '/images/premium_magnetic_photo_frame_design.png', isShape: false }
+                    { id: 'how_to_use' as const, label: 'How to Use', image: '/images/guide_easy_photo_frame_setup.webp', isShape: false },
+                    { id: 'on_fridge' as const, label: 'On Fridge', image: '/images/fridge_memories_wedding_moments.webp', isShape: false },
+                    { id: 'gift_box' as const, label: 'Gift Box', image: '/images/premium_magnetic_photo_frame_design.webp', isShape: false }
                   ].map((thumb) => {
                     const isActive = activeGalleryTab === thumb.id;
                     return (
@@ -1376,7 +1376,7 @@ Please confirm bulk order placement and dispatch timeline.`;
                 >
                   <div className="relative aspect-square w-full overflow-hidden bg-[#FAF6F0]">
                     <img
-                      src="/images/starter_kit_complete_fridge_collection.jpg"
+                      src="/images/starter_kit_complete_fridge_collection.webp"
                       alt="Complete 24-Piece Starter Kit Collection on Refrigerator"
                       style={{
                         transformOrigin: `${zoomCoords.x}% ${zoomCoords.y}%`,
@@ -1647,7 +1647,7 @@ Please confirm bulk order placement and dispatch timeline.`;
                 >
                   <div className="relative aspect-[16/10] sm:aspect-[4/3] rounded-xl sm:rounded-3xl overflow-hidden bg-[#FAF4ED]">
                     <img 
-                      src="/images/starter_kit_complete_fridge_collection.jpg" 
+                      src="/images/starter_kit_complete_fridge_collection.webp" 
                       alt="Kria Tech Demo Starter Kit Preview"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -1888,7 +1888,7 @@ Please confirm bulk order placement and dispatch timeline.`;
                 <div className="lg:col-span-5">
                   <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_12px_30px_rgba(180,140,80,0.15)] border-2 border-[#E7D6C2] bg-white group hover:shadow-[0_20px_45px_rgba(180,140,80,0.2)] transition-all duration-300 aspect-square max-w-[340px] sm:max-w-none mx-auto w-full">
                     <img 
-                      src="/images/kria_subscription_banner.jpg" 
+                      src="/images/kria_subscription_banner.webp" 
                       alt="KRIA Subscription - Only ₹499, 3 Months Validity"
                       className="w-full h-full object-contain group-hover:scale-[1.01] transition-transform duration-500"
                     />
@@ -1914,7 +1914,7 @@ Please confirm bulk order placement and dispatch timeline.`;
                 <div className="lg:col-span-5 order-2 lg:order-1">
                   <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_12px_30px_rgba(180,140,80,0.2)] border-2 border-[#D4AF37] bg-white group hover:shadow-[0_20px_45px_rgba(180,140,80,0.25)] transition-all duration-300 aspect-square max-w-[340px] sm:max-w-none mx-auto w-full">
                     <img 
-                      src="/images/kria_subscription_annual_999.jpg" 
+                      src="/images/kria_subscription_annual_999.webp" 
                       alt="KRIA Subscription - Only ₹999, 12 Months Validity"
                       className="w-full h-full object-contain group-hover:scale-[1.01] transition-transform duration-500"
                     />
